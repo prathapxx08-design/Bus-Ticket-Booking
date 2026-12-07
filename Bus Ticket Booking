@@ -1,0 +1,887 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyBus - Bus Ticket Booking</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+/* Header */
+
+header {
+    background: #101d36;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+/* Hero */
+
+.hero {
+    background: linear-gradient(120deg, #102344, #075985);
+    color: white;
+    text-align: center;
+    padding: 65px 20px 100px;
+}
+
+.hero h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #dbeafe;
+    font-size: 17px;
+}
+
+/* Booking Form */
+
+.booking {
+    background: white;
+    max-width: 1050px;
+    margin: -50px auto 40px;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px #0002;
+    position: relative;
+}
+
+.booking h2 {
+    margin-bottom: 20px;
+    color: #102344;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.main-btn {
+    background: #0284c7;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 22px;
+}
+
+.main-btn:hover {
+    background: #0369a1;
+}
+
+/* Bus Results */
+
+.container {
+    max-width: 1050px;
+    margin: 40px auto;
+    padding: 0 15px;
+}
+
+.container h2 {
+    margin-bottom: 20px;
+}
+
+.bus-card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 3px 10px #0001;
+}
+
+.bus-card h3 {
+    color: #075985;
+    margin-bottom: 10px;
+}
+
+.bus-card p {
+    margin: 7px 0;
+    color: #64748b;
+}
+
+.price {
+    font-size: 23px;
+    color: #0284c7;
+    font-weight: bold;
+}
+
+.bus-card button {
+    background: #0284c7;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.bus-card button:hover {
+    background: #0369a1;
+}
+
+/* Seat Selection */
+
+#seatSection {
+    display: none;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+.seat-layout {
+    max-width: 350px;
+    margin: 25px auto;
+    padding: 20px;
+    background: #e2e8f0;
+    border-radius: 12px;
+}
+
+.driver {
+    text-align: right;
+    margin-bottom: 25px;
+    color: #475569;
+}
+
+.seats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.seat {
+    background: #bbf7d0;
+    padding: 13px 5px;
+    text-align: center;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.seat.selected {
+    background: #0284c7;
+    color: white;
+}
+
+.seat.booked {
+    background: #fca5a5;
+    cursor: not-allowed;
+}
+
+.seat-gap {
+    visibility: hidden;
+}
+
+.legend {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.dot {
+    width: 14px;
+    height: 14px;
+    display: inline-block;
+    border-radius: 3px;
+}
+
+.available { background: #bbf7d0; }
+.chosen { background: #0284c7; }
+.unavailable { background: #fca5a5; }
+
+/* Passenger */
+
+#passengerSection {
+    display: none;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+#passengerSection input {
+    margin: 10px 0 15px;
+}
+
+.total {
+    font-size: 22px;
+    font-weight: bold;
+    color: #0284c7;
+    margin-top: 15px;
+}
+
+/* Ticket */
+
+#ticket {
+    display: none;
+    background: white;
+    border: 2px dashed #0284c7;
+    padding: 30px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+#ticket h2 {
+    color: #0284c7;
+    margin-bottom: 20px;
+}
+
+#ticket p {
+    margin: 12px 0;
+}
+
+footer {
+    background: #101d36;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 60px;
+}
+
+@media(max-width: 750px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 7px;
+        display: inline-block;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .bus-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media(max-width: 450px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+
+<header>
+    <div class="logo">EasyBus 🚌</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#booking">Book Tickets</a>
+        <a href="#results">Buses</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- Home -->
+
+<section class="hero" id="home">
+    <h1>Travel Anywhere, Anytime!</h1>
+    <p>Book your bus tickets easily and enjoy a comfortable journey.</p>
+</section>
+
+<!-- Booking Form -->
+
+<section class="booking" id="booking">
+
+    <h2>Book Your Bus Ticket</h2>
+
+    <div class="form-grid">
+
+        <div>
+            <label>From</label>
+            <select id="from">
+                <option value="">Select City</option>
+                        <option>Ariyalur</option>
+        <option>Chengalpattu</option>
+        <option>Chennai</option>
+        <option>Coimbatore</option>
+        <option>Cuddalore</option>
+        <option>Dharmapuri</option>
+        <option>Dindigul</option>
+        <option>Erode</option>
+        <option>Kallakurichi</option>
+        <option>Kancheepuram</option>
+        <option>Kanniyakumari</option>
+        <option>Karur</option>
+        <option>Krishnagiri</option>
+        <option>Madurai</option>
+        <option>Mayiladuthurai</option>
+        <option>Nagapattinam</option>
+        <option>Namakkal</option>
+        <option>Perambalur</option>
+        <option>Pudukkottai</option>
+        <option>Ramanathapuram</option>
+        <option>Ranipet</option>
+        <option>Salem</option>
+        <option>Sivaganga</option>
+        <option>Tenkasi</option>
+        <option>Thanjavur</option>
+        <option>Theni</option>
+        <option>The Nilgiris</option>
+        <option>Thoothukudi</option>
+        <option>Tiruchirappalli</option>
+        <option>Tirunelveli</option>
+        <option>Tirupathur</option>
+        <option>Tiruppur</option>
+        <option>Tiruvallur</option>
+        <option>Tiruvannamalai</option>
+        <option>Tiruvarur</option>
+        <option>Vellore</option>
+        <option>Viluppuram</option>
+        <option>Virudhunagar</option>
+
+            </select>
+        </div>
+
+        <div>
+            <label>To</label>
+            <select id="to">
+                <option value="">Select City</option>
+                        <option>Ariyalur</option>
+        <option>Chengalpattu</option>
+        <option>Chennai</option>
+        <option>Coimbatore</option>
+        <option>Cuddalore</option>
+        <option>Dharmapuri</option>
+        <option>Dindigul</option>
+        <option>Erode</option>
+        <option>Kallakurichi</option>
+        <option>Kancheepuram</option>
+        <option>Kanniyakumari</option>
+        <option>Karur</option>
+        <option>Krishnagiri</option>
+        <option>Madurai</option>
+        <option>Mayiladuthurai</option>
+        <option>Nagapattinam</option>
+        <option>Namakkal</option>
+        <option>Perambalur</option>
+        <option>Pudukkottai</option>
+        <option>Ramanathapuram</option>
+        <option>Ranipet</option>
+        <option>Salem</option>
+        <option>Sivaganga</option>
+        <option>Tenkasi</option>
+        <option>Thanjavur</option>
+        <option>Theni</option>
+        <option>The Nilgiris</option>
+        <option>Thoothukudi</option>
+        <option>Tiruchirappalli</option>
+        <option>Tirunelveli</option>
+        <option>Tirupathur</option>
+        <option>Tiruppur</option>
+        <option>Tiruvallur</option>
+        <option>Tiruvannamalai</option>
+        <option>Tiruvarur</option>
+        <option>Vellore</option>
+        <option>Viluppuram</option>
+        <option>Virudhunagar</option>
+>
+            </select>
+        </div>
+
+        <div>
+            <label>Journey Date</label>
+            <input type="date" id="date">
+        </div>
+
+        <div>
+            <label>Passengers</label>
+            <select id="passengers">
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+            </select>
+        </div>
+
+    </div>
+
+    <button class="main-btn" onclick="searchBuses()">
+        Search Buses
+    </button>
+
+</section>
+
+<!-- Bus Results -->
+
+<section class="container" id="results">
+
+    <h2>Available Buses</h2>
+
+    <div id="busList">
+        <p>Enter your journey details and search for buses.</p>
+    </div>
+
+    <!-- Seat Selection -->
+
+    <div id="seatSection">
+
+        <h2>Select Your Seats</h2>
+
+        <div class="seat-layout">
+
+            <div class="driver">🚍 Driver</div>
+
+            <div class="seats" id="seatGrid"></div>
+
+        </div>
+
+        <div class="legend">
+            <span><i class="dot available"></i> Available</span>
+            <span><i class="dot chosen"></i> Selected</span>
+            <span><i class="dot unavailable"></i> Booked</span>
+        </div>
+
+        <p class="total" id="seatTotal">Total: ₹0</p>
+
+        <button class="main-btn" onclick="continueBooking()">
+            Continue
+        </button>
+
+    </div>
+
+    <!-- Passenger Details -->
+
+    <div id="passengerSection">
+
+        <h2>Passenger Details</h2>
+
+        <label>Full Name</label>
+        <input type="text" id="passName" placeholder="Enter your name">
+
+        <label>Age</label>
+        <input type="number" id="passAge" placeholder="Enter your age" min="1" max="120">
+
+        <label>Phone Number</label>
+        <input type="tel" id="passPhone" placeholder="Enter 10 digit mobile number"
+               maxlength="10">
+
+        <p class="total" id="finalTotal"></p>
+
+        <button class="main-btn" onclick="confirmBooking()">
+            Confirm Booking
+        </button>
+
+    </div>
+
+    <!-- Ticket Confirmation -->
+
+    <div id="ticket">
+
+        <h2>🎉 Booking Successful!</h2>
+
+        <h3>Your Bus Ticket</h3>
+
+        <p id="ticketNumber"></p>
+        <p id="ticketName"></p>
+        <p id="ticketRoute"></p>
+        <p id="ticketDate"></p>
+        <p id="ticketBus"></p>
+        <p id="ticketSeats"></p>
+        <p id="ticketAmount"></p>
+
+        <button class="main-btn" onclick="window.print()">
+            Print Ticket
+        </button>
+
+    </div>
+
+</section>
+
+<!-- Contact -->
+
+<section class="container" id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: easybus@example.com</p>
+    <p>Phone: 9876543210</p>
+    <p>Address: Tamil Nadu, India</p>
+</section>
+
+<footer>
+    <p>© 2026 EasyBus | Bus Ticket Booking System</p>
+    <p>Created using HTML, CSS and JavaScript</p>
+</footer>
+
+<script>
+
+// Bus details
+
+const buses = [
+    {
+        name: "Express Travels",
+        type: "AC Sleeper",
+        time: "08:00 AM",
+        arrival: "02:00 PM",
+        price: 650
+    },
+    {
+        name: "Royal Bus Service",
+        type: "Non AC Seater",
+        time: "10:30 AM",
+        arrival: "05:00 PM",
+        price: 450
+    },
+    {
+        name: "Green Line Travels",
+        type: "AC Seater",
+        time: "09:00 PM",
+        arrival: "05:00 AM",
+        price: 800
+    }
+];
+
+let selectedBus = null;
+let selectedSeats = [];
+
+let bookedSeats = [3, 8, 14, 19];
+
+let journeyFrom = "";
+let journeyTo = "";
+let journeyDate = "";
+
+let ticketCounter = 1001;
+
+// Set minimum journey date
+
+const dateInput = document.getElementById("date");
+
+const today = new Date();
+const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+dateInput.min = localToday;
+
+// Search buses
+
+function searchBuses() {
+
+    journeyFrom = document.getElementById("from").value;
+    journeyTo = document.getElementById("to").value;
+    journeyDate = dateInput.value;
+
+    if (!journeyFrom || !journeyTo || !journeyDate) {
+        alert("Please fill all journey details!");
+        return;
+    }
+
+    if (journeyFrom === journeyTo) {
+        alert("From and To locations must be different!");
+        return;
+    }
+
+    if (journeyDate < localToday) {
+        alert("Please select a valid journey date!");
+        return;
+    }
+
+    selectedBus = null;
+    selectedSeats = [];
+
+    document.getElementById("seatSection").style.display = "none";
+    document.getElementById("passengerSection").style.display = "none";
+    document.getElementById("ticket").style.display = "none";
+
+    let output = "";
+
+    buses.forEach((bus, index) => {
+
+        output += `
+        <div class="bus-card">
+
+            <div>
+                <h3>${bus.name}</h3>
+                <p>${bus.type}</p>
+                <p>${bus.time} → ${bus.arrival}</p>
+                <p>${journeyFrom} → ${journeyTo}</p>
+            </div>
+
+            <div>
+                <p class="price">₹${bus.price}</p>
+                <button onclick="selectBus(${index})">
+                    Select Seats
+                </button>
+            </div>
+
+        </div>
+        `;
+
+    });
+
+    document.getElementById("busList").innerHTML = output;
+
+    document.getElementById("results").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+// Select bus
+
+function selectBus(index) {
+
+    selectedBus = buses[index];
+    selectedSeats = [];
+
+    document.getElementById("seatSection").style.display = "block";
+    document.getElementById("passengerSection").style.display = "none";
+    document.getElementById("ticket").style.display = "none";
+
+    createSeats();
+
+    document.getElementById("seatSection").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+// Create seat layout
+
+function createSeats() {
+
+    let grid = document.getElementById("seatGrid");
+    grid.innerHTML = "";
+
+    for (let i = 1; i <= 20; i++) {
+
+        let seat = document.createElement("div");
+
+        seat.className = "seat";
+        seat.innerText = i;
+
+        if (bookedSeats.includes(i)) {
+
+            seat.classList.add("booked");
+
+        } else {
+
+            seat.onclick = function() {
+                toggleSeat(i, seat);
+            };
+
+        }
+
+        grid.appendChild(seat);
+
+        // Create an aisle between seat pairs
+
+        if (i % 2 === 0 && i !== 20) {
+            let gap = document.createElement("div");
+            gap.className = "seat-gap";
+            grid.appendChild(gap);
+        }
+
+    }
+
+    updateTotal();
+
+}
+
+// Select or deselect seat
+
+function toggleSeat(number, element) {
+
+    let maxPassengers = Number(
+        document.getElementById("passengers").value
+    );
+
+    if (selectedSeats.includes(number)) {
+
+        selectedSeats = selectedSeats.filter(
+            seat => seat !== number
+        );
+
+        element.classList.remove("selected");
+
+    } else {
+
+        if (selectedSeats.length >= maxPassengers) {
+            alert("You can select only " + maxPassengers + " seats!");
+            return;
+        }
+
+        selectedSeats.push(number);
+        element.classList.add("selected");
+
+    }
+
+    updateTotal();
+
+}
+
+// Calculate price
+
+function updateTotal() {
+
+    let total = selectedBus
+        ? selectedSeats.length * selectedBus.price
+        : 0;
+
+    document.getElementById("seatTotal").innerText =
+        "Selected Seats: " + selectedSeats.length +
+        " | Total: ₹" + total;
+
+}
+
+// Continue to passenger details
+
+function continueBooking() {
+
+    if (selectedSeats.length === 0) {
+        alert("Please select at least one seat!");
+        return;
+    }
+
+    document.getElementById("passengerSection").style.display = "block";
+
+    let total = selectedSeats.length * selectedBus.price;
+
+    document.getElementById("finalTotal").innerText =
+        "Total Amount: ₹" + total;
+
+    document.getElementById("passengerSection").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+// Confirm booking
+
+function confirmBooking() {
+
+    let name = document.getElementById("passName").value.trim();
+    let age = Number(document.getElementById("passAge").value);
+    let phone = document.getElementById("passPhone").value.trim();
+
+    if (!name || !age || !phone) {
+        alert("Please enter all passenger details!");
+        return;
+    }
+
+    if (age < 1 || age > 120) {
+        alert("Please enter a valid age!");
+        return;
+    }
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+        alert("Enter a valid 10 digit phone number!");
+        return;
+    }
+
+    let total = selectedSeats.length * selectedBus.price;
+
+    // Create ticket
+
+    document.getElementById("ticketNumber").innerText =
+        "Booking ID: EB" + ticketCounter++;
+
+    document.getElementById("ticketName").innerText =
+        "Passenger Name: " + name;
+
+    document.getElementById("ticketRoute").innerText =
+        "Route: " + journeyFrom + " to " + journeyTo;
+
+    document.getElementById("ticketDate").innerText =
+        "Journey Date: " + journeyDate;
+
+    document.getElementById("ticketBus").innerText =
+        "Bus: " + selectedBus.name + " (" + selectedBus.type + ")";
+
+    document.getElementById("ticketSeats").innerText =
+        "Seat Numbers: " + selectedSeats.join(", ");
+
+    document.getElementById("ticketAmount").innerText =
+        "Total Amount: ₹" + total;
+
+    // Mark seats as booked in this browser session
+
+    bookedSeats = [...bookedSeats, ...selectedSeats];
+
+    document.getElementById("ticket").style.display = "block";
+
+    document.getElementById("ticket").scrollIntoView({
+        behavior: "smooth"
+    });
+
+    alert("Your ticket has been booked successfully!");
+
+}
+
+</script>
+
+</body>
+</html>
